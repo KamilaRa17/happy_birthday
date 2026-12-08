@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дело о дне рождения</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14101f;--ink:#f6f1ff;--mute:#a79fc0;--pink:#ff4fa3;--yel:#ffe14d;--card:#201a33}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Onest,system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+section{max-width:760px;margin:0 auto;padding:48px 18px}
+h1,h2{font-family:Unbounded,Onest,sans-serif;font-weight:900;line-height:1.1}
+h1{font-size:clamp(2.2rem,9vw,4rem);color:var(--yel);text-transform:uppercase;transform:rotate(-2deg);margin-bottom:14px}
+h2{font-size:clamp(1.4rem,5vw,2rem);color:var(--pink);margin-bottom:6px}
+.sub{color:var(--mute);margin-bottom:22px}
+.hero{text-align:center;padding-top:36px}
+.hero p{max-width:480px;margin:0 auto 22px}
+.wrap{position:relative;width:min(86vw,380px);aspect-ratio:3/4;margin:0 auto;border:4px solid var(--yel);border-radius:6px;transform:rotate(1.5deg);touch-action:none;cursor:crosshair;overflow:hidden}
+.wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.lens{position:absolute;width:130px;height:130px;border-radius:50%;border:3px solid var(--pink);pointer-events:none;visibility:hidden;background-repeat:no-repeat;filter:invert(1) hue-rotate(160deg) contrast(1.2);box-shadow:0 0 18px var(--pink)}
+.diag{position:absolute;left:0;right:0;bottom:0;padding:8px;background:rgba(20,16,31,.85);color:var(--yel);font-weight:800;font-size:.9rem}
+.btn{display:block;width:100%;max-width:420px;margin:18px auto 0;padding:15px 22px;background:var(--pink);color:#fff;border:0;border-radius:50px;font:800 1rem Onest,sans-serif;cursor:pointer;box-shadow:0 6px 0 #a3235f;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #a3235f}
+.btn:focus-visible,.thumb:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.oracle{min-height:92px;max-width:420px;margin:0 auto;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;color:var(--yel);border:2px dashed var(--pink);border-radius:14px;padding:14px;background:rgba(255,79,163,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:20px}
+.thumb{background:var(--card);border-radius:10px;padding:8px 8px 12px;border:0;color:inherit;text-align:left;cursor:zoom-in;font:inherit}
+.thumb:nth-child(odd){transform:rotate(-1.2deg)}.thumb:nth-child(even){transform:rotate(1.2deg)}
+.thumb img{width:100%;border-radius:6px;display:block;max-height:340px;object-fit:cover;object-position:top}
+.thumb span{display:block;margin-top:8px;font-weight:600;font-size:.9rem}
+.quotes{list-style:none;display:grid;gap:12px;margin-top:16px}
+.quotes li{background:var(--card);border-left:5px solid var(--yel);padding:14px 16px;border-radius:0 10px 10px 0;font-weight:600}
+.aud{background:var(--card);border-radius:12px;padding:12px 14px;margin-top:12px}
+.aud p{font-weight:600;margin-bottom:6px}
+audio,video{width:100%;border-radius:10px}
+video{max-height:70vh;margin-top:14px;background:#000}
+dialog{border:0;background:transparent;max-width:96vw;max-height:96vh;margin:auto}
+dialog::backdrop{background:rgba(10,6,20,.92)}
+dialog img{max-width:96vw;max-height:90vh;display:block;border-radius:8px}
+footer{text-align:center;color:var(--mute);padding:30px 18px 60px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <h1 id="title">С днём рождения, <span id="name">Олеся</span>!</h1>
+  <p>Коробка с подарком — это одно. А тут полноценное досье на тебя. Води пальцем по фото: сканер бессознательного уже включён.</p>
+  <div class="wrap" id="wrap">
+    <img src="p6.jpg" alt="Именинница смотрит поверх очков">
+    <div class="lens" id="lens"></div>
+    <div class="diag" id="diag">Идёт сканирование…</div>
+  </div>
+  <button class="btn" id="boom">Получить психологический прогноз</button>
+  <div class="oracle" id="oracle" style="margin-top:18px">Нажми кнопку — звёзды уже всё решили</div>
+</section>
+
+<section>
+  <h2>Вещдоки из переписок</h2>
+  <p class="sub">Всё, что ты когда-либо писала, может быть использовано против тебя. Тап — на весь экран.</p>
+  <div class="grid" id="chats"></div>
+</section>
+
+<section>
+  <h2>Лучшие цитаты</h2>
+  <ul class="quotes">
+    <li>«И нахер съесть и плюшку съесть!»</li>
+    <li>«Где жопа не стояла — говно не падало»</li>
+    <li>«Настолки под ёлку» → «настойки под водку»</li>
+    <li>«Я хотела приехать, но организм послал нахуй»</li>
+    <li>«Нам не грустно. Нам охуенно.»</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Фотоархив</h2>
+  <p class="sub">Материалы дела. Выражения лиц — без комментариев.</p>
+  <div class="grid" id="photos"></div>
+  <video src="video.mp4" controls preload="none" playsinline></video>
+</section>
+
+<section>
+  <h2>Аудиодоказательства</h2>
+  <p class="sub">Включай с наушниками. Или без — тоже ок.</p>
+  <div id="audios"></div>
+</section>
+
+<footer>Сделано с любовью, матом и подозрительно малым бюджетом 💖<br>Тапни по заголовку 5 раз — будет сюрприз.</footer>
+
+<dialog id="dlg"><img id="big" alt=""></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+const chats=[
+["m1.png","Заявление года"],["m2.png","Набор юного химика"],["m3.png","Новости с передовой"],
+["m4.png","Химия — это не моё"],["m5.png","Соляная стала"],["m6.png","Режим восстанавливай"],
+["m7.png","Баланс санной нищенки"],["c1.png","Евкакий стал спортивным мужичком"],
+["c2.png","Нам охуенно"],["c3.png","Это биполярлчка моя"]];
+const photos=[
+["p6.jpg","Взгляд «ну и?»"],["p7.jpg","Над очками. Приговор вынесен"],["p8.jpg","Пятничное настроение"],
+["p9.jpg","Привет вам тоже"],["p4.jpg","Счастье в чистом виде"],["p5.jpg","Тихий час за столом"],
+["p11.jpg","Лекция по латыни"],["p15.jpg","Усталость от жизни. В красной кабинке"],["p24.jpg","Светская львица"],
+["p25.jpg","Она смотрит в будущее"],["p26.jpg","Селфи, которое нельзя забыть"]];
+const audios=[["lesya.ogg","Доказательство, что мы ебобо"],["a1.ogg","Твой прекрасный смех ахахах"],
+["a2.ogg","Ещё смех"],["a3.ogg","И ещё"],["a4.ogg","Бонус №1"],["a5.ogg","Бонус №2"]];
+const forecasts=[
+"Сегодня тебя ждёт плюшка. И нахер съесть тоже.","Прогноз: 100% шанс на смех, который слышно через стенку.",
+"Звёзды говорят: не пиши в 2 ночи «пиздец», а то сбудется.","Твой организм сегодня никуда не посылает. Подарок судьбы.",
+"Баланс счёта: 1,68 ₽. Баланс души: вау.","Тебе нельзя пить. Но сегодня можно. Исключение.",
+"Диагноз: хроническая охуенность. Лечение не требуется.","Ты пока не Питер, но соляная уже не стала. Прогресс.",
+"Рекомендация врача: тортик, друзья, ноль уборки.","Тебе грустно? Нет. Им грустно. Тебе — заебись."];
+const $=id=>document.getElementById(id);
+const dlg=$('dlg'),big=$('big');
+function fill(id,arr){arr.forEach(([s,t])=>{const b=document.createElement('button');b.className='thumb';b.innerHTML=`<img loading="lazy" src="${s}" alt="${t}"><span>${t}</span>`;b.onclick=()=>{big.src=s;big.alt=t;dlg.showModal()};$(id).appendChild(b)})}
+fill('chats',chats);fill('photos',photos);
+dlg.onclick=()=>dlg.close();
+audios.forEach(([s,t])=>{const d=document.createElement('div');d.className='aud';d.innerHTML=`<p>${t}</p><audio controls preload="none" src="${s}"></audio>`;$('audios').appendChild(d)});
+
+function pop(n=120){if(window.confetti)confetti({particleCount:n,spread:80,origin:{y:.7},colors:['#ff4fa3','#ffe14d','#7c5cff','#fff']})}
+let last=-1;
+$('boom').onclick=()=>{let i;do{i=Math.floor(Math.random()*forecasts.length)}while(i===last);last=i;$('oracle').textContent=forecasts[i];pop()};
+let taps=0;$('title').onclick=()=>{if(++taps>=5){taps=0;let k=0;const t=setInterval(()=>{pop(80);if(++k>8)clearInterval(t)},250)}};
+
+// сканер
+const wrap=$('wrap'),lens=$('lens'),img=wrap.querySelector('img'),diag=$('diag');
+const dg=["Обнаружено: хроническая охуенность","Уровень сарказма: критический","Найдено: любовь к плюшкам","Подозрение на гениальность","Тяга к хаосу: 100%","Красные флаги не найдены. Только красные волосы","Смех в зоне риска"];
+let tick=0;
+function move(e){const r=wrap.getBoundingClientRect();const p=e.touches?e.touches[0]:e;
+ const x=Math.max(0,Math.min(r.width,p.clientX-r.left)),y=Math.max(0,Math.min(r.height,p.clientY-r.top));
+ lens.style.visibility='visible';lens.style.left=(x-65)+'px';lens.style.top=(y-65)+'px';
+ const sc=Math.max(r.width/img.naturalWidth,r.height/img.naturalHeight),w=img.naturalWidth*sc,h=img.naturalHeight*sc,ox=(r.width-w)/2,oy=(r.height-h)/2;
+ lens.style.backgroundImage=`url(${img.src})`;lens.style.backgroundSize=`${w}px ${h}px`;
+ lens.style.backgroundPosition=`${ox-(x-65)}px ${oy-(y-65)}px`;
+ if(++tick%25===0)diag.textContent=dg[Math.floor(Math.random()*dg.length)]}
+wrap.addEventListener('mousemove',move);wrap.addEventListener('touchmove',e=>{e.preventDefault();move(e)},{passive:false});
+wrap.addEventListener('touchstart',move);
+wrap.addEventListener('mouseleave',()=>lens.style.visibility='hidden');
+setTimeout(pop,600);
+</script>
+</body>
+</html>
